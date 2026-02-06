@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register</title>
+<style>
+  body { font-family: Arial; background: #121212; color: #f0f0f0; text-align: center; padding: 50px; }
+  .container { background: #1e1e1e; padding: 30px 40px; border-radius: 10px; display: inline-block; box-shadow: 0 8px 20px rgba(0,0,0,0.7); }
+  input { width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #444; background: #2a2a2a; color: #fff; }
+  button { padding: 10px; width: 100%; background: #ff4d4d; color: #fff; border: none; border-radius: 5px; cursor: pointer; }
+  button:hover { background: #e04343; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>Register</h2>
+  <input type="text" id="name" placeholder="Full Name" required>
+  <input type="email" id="email" placeholder="Email" required>
+  <input type="password" id="password" placeholder="Password" required>
+  <button onclick="register()">Register</button>
+  <p>Already have an account? <a href="login.html" style="color:#ff4d4d;">Login</a></p>
+</div>
+
+<script>
+function register() {
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value.trim();
+
+  if(!name || !email || !password) { alert("Please fill all fields"); return; }
+
+  let users = JSON.parse(localStorage.getItem('users')) || [];
+  if(users.find(u => u.email === email)) {
+    alert("User already exists!");
+    return;
+  }
+
+  users.push({name, email, password});
+  localStorage.setItem('users', JSON.stringify(users));
+  alert("Registration successful! You can now login.");
+  window.location.href = "login.html";
+}
+</script>
+</body>
+</html>

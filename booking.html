@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book Tickets</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #121212;
+      color: #f0f0f0;
+      padding: 30px;
+      text-align: center;
+    }
+    .container {
+      background: #1e1e1e;
+      max-width: 650px;
+      margin: 0 auto;
+      padding: 30px 40px;
+      border-radius: 15px;
+      text-align: left;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.7);
+    }
+    h1 { text-align: center; margin-bottom: 25px; font-size: 28px; color: #fff; }
+    label { display: block; margin-top: 15px; font-weight: bold; color: #ccc; }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #444;
+      margin-top: 5px;
+      background: #2a2a2a;
+      color: #fff;
+      box-sizing: border-box;
+    }
+    #totalPrice { margin-top: 20px; font-weight: bold; font-size: 18px; color: #ff4d4d; text-align: center; }
+    button {
+      width: 100%;
+      margin-top: 25px;
+      background: #ff4d4d;
+      color: white;
+      border: none;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    button:hover { background: #e04343; transform: scale(1.05); }
+    #backLink { display: block; margin: 20px auto 0; text-align: center; color: #ff4d4d; text-decoration: none; font-weight: bold; }
+    #backLink:hover { text-decoration: underline; }
+
+    .seat-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 15px; }
+    .seat { padding: 12px; border-radius: 5px; cursor: pointer; text-align: center; font-weight: bold; transition: transform 0.2s; }
+    .seat.general { background: #444; color: #fff; }
+    .seat.vip { background: #663399; color: #fff; }
+    .seat.selected { border: 2px solid #ff4d4d; transform: scale(1.05); }
+    .seat.taken { background: #777; cursor: not-allowed; color: #ccc; }
+    .legend { display: flex; justify-content: center; margin-top: 15px; gap: 15px; font-size: 14px; }
+    .legend div { display: flex; align-items: center; gap: 5px; }
+    .legend span { width: 20px; height: 20px; display: inline-block; border-radius: 3px; }
+    .general-span { background: #444; }
+    .vip-span { background: #663399; }
+    .selected-span { border: 2px solid #ff4d4d; }
+    .taken-span { background: #777; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1 id="eventTitle">Loading...</h1>
+
+    <label for="ticketType">Ticket Type:</label>
+    <select id="ticketType"></select>
+
+    <label>Select Seats:</label>
+    <div class="seat-grid" id="seatGrid"></div>
+
+    <div class="legend">
+      <div><span class="general-span"></span> General</div>
+      <div><span class="vip-span"></span> VIP</div>
+      <div><span class="selected-span"></span> Selected</div>
+      <div><span class="taken-span"></span> Taken</div>
+    </div>
+
+    <label for="name">Full Name:</label>
+    <input type="text" id="name" placeholder="Your full name" required />
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" placeholder="example@mail.com" required />
+
+    <label for="phone">Phone Number:</label>
+    <input type="tel" id="phone" placeholder="1234567890" required />
+
+    <div id="totalPrice">Total: ₹0</div>
+
+    <button id="bookBtn">Book Now</button>
+    <a href="index.html" id="backLink">← Back to Events</a>
+  </div>
+
+  <script>
+    const { jsPDF } = window.jspdf;
+ 
+    // Event ticket data
+    const ticketData = {
+      pop: { title:"P-POP CULTURE", General: 1499, VIP: 3499, generalSeats: 10, vipSeats: 5 },
+      oneofone: { title:"ONE OF ONE", General: 1999, VIP: 3999, generalSeats: 8, vipSeats: 5 },
+      casabar: { title:"CASA BARCADI", General: 1299, VIP: 2999, generalSeats: 6, vipSeats: 4 },
+      king: { title:"THE KING OF PLAYBACK SINGING", General: 1799, VIP: 3799, generalSeats: 10, vipSeats: 6 },
+      mmm: { title:"MMM-MASK MAN MUSICAL", General: 1399, VIP: 3199, generalSeats: 8, vipSeats: 4 },
+      arambikalama: { title:"ARAMBIKALAMA", General: 1599, VIP: 3599, generalSeats: 10, vipSeats: 5 }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const eventKey = params.get("event");
+
+    const eventTitleEl = document.getElementById("eventTitle");
+    const ticketTypeEl = document.getElementById("ticketType");
+    const seatGrid = document.getElementById("seatGrid");
+    const totalPriceEl = document.getElementById("totalPrice");
+    const bookBtn = document.getElementById("bookBtn");
+
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const phoneInput = document.getElementById("phone");
+
+    if(!eventKey || !ticketData[eventKey]){
+      eventTitleEl.textContent = "Event Not Found";
+      ticketTypeEl.style.display = "none";
+      seatGrid.style.display = "none";
+      bookBtn.style.display = "none";
+      nameInput.style.display = "none";
+      emailInput.style.display = "none";
+      phoneInput.style.display = "none";
+      totalPriceEl.textContent = "";
+    } else {
+      const data = ticketData[eventKey];
+      eventTitleEl.textContent = data.title;
+
+      // Populate ticket types
+      Object.keys(data).forEach(k => {
+        if(k!=='generalSeats' && k!=='vipSeats' && k!=='title'){
+          const option = document.createElement("option");
+          option.value = k;
+          option.textContent = k;
+          ticketTypeEl.appendChild(option);
+        }
+      });
+
+      const storageKey = `bookedSeats_${eventKey}`;
+      const bookedSeats = JSON.parse(localStorage.getItem(storageKey)) || [];
+
+      const seats = [];
+
+      // Create General seats
+      for(let i=1;i<=data.generalSeats;i++){
+        const seat = document.createElement("div");
+        seat.className = "seat general";
+        seat.textContent = i;
+        if(bookedSeats.includes(`G${i}`)) seat.classList.add("taken");
+        seat.addEventListener("click", ()=> toggleSeat(seat,'G'));
+        seatGrid.appendChild(seat);
+        seats.push(seat);
+      }
+
+      // Create VIP seats
+      for(let i=1;i<=data.vipSeats;i++){
+        const seat = document.createElement("div");
+        seat.className = "seat vip";
+        seat.textContent = i;
+        if(bookedSeats.includes(`V${i}`)) seat.classList.add("taken");
+        seat.addEventListener("click", ()=> toggleSeat(seat,'V'));
+        seatGrid.appendChild(seat);
+        seats.push(seat);
+      }
+
+      function toggleSeat(seat,type){
+        if(seat.classList.contains("taken")) return;
+        seat.classList.toggle("selected");
+        updateTotal();
+      }
+
+      function updateTotal(){
+        const selectedSeats = document.querySelectorAll(".seat.selected");
+        let total = 0;
+        selectedSeats.forEach(s=>{
+          if(s.classList.contains("general")) total += data.General;
+          else total += data.VIP;
+        });
+        totalPriceEl.textContent = `Total: ₹${total.toLocaleString()}`;
+      }
+
+      bookBtn.addEventListener("click", ()=>{
+        const selectedSeats = document.querySelectorAll(".seat.selected");
+        if(selectedSeats.length===0){ alert("Select seats"); return; }
+        if(!nameInput.value || !emailInput.value || !phoneInput.value){ alert("Fill all details"); return; }
+
+        const currentBooked = JSON.parse(localStorage.getItem(storageKey)) || [];
+        selectedSeats.forEach(s=>{
+          const id = s.classList.contains("vip")?`V${s.textContent}`:`G${s.textContent}`;
+          currentBooked.push(id);
+          s.classList.replace("selected","taken");
+        });
+        localStorage.setItem(storageKey, JSON.stringify(currentBooked));
+
+        // Generate PDF ticket
+        const doc = new jsPDF();
+        doc.setFontSize(16);
+        doc.text("🎟️ E-Ticket 🎟️", 20, 20);
+        doc.setFontSize(14);
+        doc.text(`Event: ${data.title}`, 20, 35);
+        doc.text(`Name: ${nameInput.value}`, 20, 45);
+        doc.text(`Email: ${emailInput.value}`, 20, 55);
+        doc.text(`Phone: ${phoneInput.value}`, 20, 65);
+        doc.text(`Seats: ${[...selectedSeats].map(s=>s.textContent).join(", ")}`, 20, 75);
+        doc.text(`Seat Types: ${[...selectedSeats].map(s=>s.classList.contains('vip')?'VIP':'General').join(", ")}`, 20, 85);
+        doc.text(`Total Price: ${totalPriceEl.textContent}`, 20, 95);
+        doc.save(`${eventKey}_ticket.pdf`);
+
+        alert("Booking confirmed! PDF downloaded.");
+        updateTotal();
+      });
+
+      ticketTypeEl.addEventListener("change", updateTotal);
+    }
+  </script>
+</body>
+</html>
+
+
+

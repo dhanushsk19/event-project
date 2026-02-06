@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>How It Works</title>
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  color: #222;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  padding: 40px 20px;
+  background: #222;
+  color: white;
+}
+
+.header h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+/* Steps Section */
+.steps {
+  max-width: 900px;
+  margin: 40px auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  padding: 0 20px;
+}
+
+.step-card {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+.step-number {
+  position: absolute;
+  top: -15px;
+  left: -15px;
+  background: #f44336;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.step-card h3 {
+  margin-bottom: 10px;
+  color: #f44336;
+}
+
+.step-card p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Back Button */
+.back-btn {
+  text-align: center;
+  margin: 40px 0;
+}
+
+.back-btn a {
+  text-decoration: none;
+  color: white;
+  background: #f44336;
+  padding: 12px 25px;
+  border-radius: 6px;
+}
+
+.back-btn a:hover {
+  background: #d32f2f;
+}
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <h1>How It Works</h1>
+  <p>Simple steps to explore and attend events</p>
+</header>
+
+<!-- Steps Section -->
+<section class="steps">
+
+  <div class="step-card">
+    <span class="step-number">1</span>
+    <h3>Browse Events</h3>
+    <p>
+      Explore upcoming events displayed as cards.  
+      Each card shows event date, time, location, and details.
+    </p>
+  </div>
+
+  <div class="step-card">
+    <span class="step-number">2</span>
+    <h3>Load More Events</h3>
+    <p>
+      Initially, only 3 events are shown.  
+      Click the <strong>Load More</strong> button to view additional events.
+    </p>
+  </div>
+
+  <div class="step-card">
+    <span class="step-number">3</span>
+    <h3>Load Less</h3>
+    <p>
+      After loading more events, click <strong>Load Less</strong>  
+      to hide extra events and keep the page clean.
+    </p>
+  </div>
+
+  <div class="step-card">
+    <span class="step-number">4</span>
+    <h3>View Event Details</h3>
+    <p>
+      Hover on cards to see interactive effects.  
+      Click an event to navigate to its detailed page.
+    </p>
+  </div>
+
+</section>
+
+<!-- Back Button -->
+<div class="back-btn">
+  <a href="index.html">← Back to Events</a>
+</div>
+
+</body>
+</html>

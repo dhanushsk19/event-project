@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>events Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <h2>DIS.events</h2>
+  <ul>
+    <li><a href="./index.html">Home</a></li>
+    <li><a href="./howworks.html">How it works</a></li>
+    <li><a href="./price.html">Pricing</a></li>
+    <li><a href="./support.html">Support</a></li>
+    <li class="btn"><a href="./getlisted.html">Get Listed</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Find the <span>next event</span> you'll want to attend</h1>
+  
+</section>
+
+<!-- FILTER -->
+<section class="filter">
+  <input type="text" id="search" placeholder="Search events..." onkeyup="searchEvent()">
+</section>
+
+<!-- EVENTS -->
+<div class="event-grid">
+  <!-- Card 1 -->
+  <div class="event-card" onclick="location.href='price.html?event=pop'">
+    <div class="event-img">
+      <img src="/hero.jpg" alt="Event 1">
+      <span class="event-date">March 29, 2026<br>04:00pm - 10:00pm</span>
+    </div>
+    <div class="event-body">
+      <h3>P-POP CULTURE</h3>
+      <p class="location">SunBurn, Yelahanka, Bengaluru</p>
+      <p class="description">Karan Aujla India Tour</p>
+    </div>
+    <div class="event-footer">
+      <div class="stat"><strong>89%</strong> Male</div>
+      <div class="stat"><strong>11%</strong> Female</div>
+    </div>
+  </div>
+
+  <!-- Card 2 -->
+  <div class="event-card" onclick="location.href='price.html?event=one'">
+    <div class="event-img">
+      <img src="/ap.jpg" alt="Event 2">
+      <span class="event-date">April 12, 2026<br>05:00pm - 11:00pm</span>
+    </div>
+    <div class="event-body">
+      <h3>ONE OF ONE</h3>
+      <p class="location">City Arena, Bengaluru</p>
+      <p class="description">AP Dillion - THE BROWNPRINT</p>
+    </div>
+    <div class="event-footer">
+      <div class="stat"><strong>70%</strong> Male</div>
+      <div class="stat"><strong>30%</strong> Female</div>
+    </div>
+  </div>
+
+  <!-- Card 3 -->
+  <div class="event-card" onclick="location.href='price.html?event=casa'">
+    <div class="event-img">
+      <img src="/anuv.jpg" alt="Event 3">
+      <span class="event-date">May 05, 2026<br>03:00pm - 09:00pm</span>
+    </div>
+    <div class="event-body">
+      <h3>CASA BARCADI</h3>
+      <p class="location">Music Hall, Bengaluru</p>
+      <p class="description">Anuv jain MAGICAL</p>
+    </div>
+    <div class="event-footer">
+      <div class="stat"><strong>60%</strong> Male</div>
+      <div class="stat"><strong>40%</strong> Female</div>
+    </div>
+  </div>
+
+  <!-- Card 4 -->
+ <div class="event-card hidden" onclick="location.href='price.html?event=king'">
+
+    <div class="event-img">
+      <img src="/arijit.jpg" alt="Event 4" width="30%">
+      <span class="event-date">May 20, 2026<br>06:00pm - 12:00am</span>
+    </div>
+    <div class="event-body">
+      <h3>THE KING OF PLAYBACK SINGING</h3>
+      <p class="location">Club Neon, Bengaluru</p>
+      <p class="description"> Highly acclaimed Indian playback singer</p>
+    </div>
+    <div class="event-footer">
+      <div class="stat"><strong>75%</strong> Male</div>
+      <div class="stat"><strong>25%</strong> Female</div>
+    </div>
+  </div>
+
+  <!-- Card 5 -->
+  <div class="event-card hidden" oneclick="location.href='price.html?event=mmm'">
+    <div class="event-img">
+      <img src="/tal.jpg" alt="Event 5">
+      <span class="event-date">June 10, 2026<br>02:00pm - 08:00pm</span>
+    </div>
+    <div class="event-body">
+      <h3>MMM-MASK MAN MUSICAL</h3>
+      <p class="location">Main Street, Bengaluru</p>
+      <p class="description">Black and White Thoughts in your MIND</p>
+    </div>
+    <div class="event-footer">
+      <div class="stat"><strong>55%</strong> Male</div>
+      <div class="stat"><strong>45%</strong> Female</div>
+    </div>
+  </div>
+
+  <!-- Card 6 -->
+  <div class="event-card hidden" oneclick="location.href='price.html?event=aram'">
+    <div class="event-img">
+      <img src="/ani.jpg" alt="Event 6">
+      <span class="event-date">June 25, 2026<br>01:00pm - 07:00pm</span>
+    </div>
+    <div class="event-body">
+      <h3>Arambikalama</h3>
+      <p class="location">Convention Center, Bengaluru</p>
+      <p class="description">THE HUKUM TOUR</p>
+    </div>
+    <div class="event-footer">
+      <div class="stat"><strong>65%</strong> Male</div>
+      <div class="stat"><strong>35%</strong> Female</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- LOAD MORE -->
+<div class="load">
+  <button onclick="toggleCards()" id="toggleBtn">Load More</button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Smart Event Management System</p>
+</footer>
+
+<script src="event.js"></script>
+</body>
+</html>
+
+

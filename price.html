@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Pricing</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #121212;
+      color: #f0f0f0;
+      text-align: center;
+      padding: 30px;
+    }
+    h1 { font-size: 32px; margin-bottom: 20px; }
+    .event-card {
+      display: inline-block;
+      background: #1e1e1e;
+      padding: 20px;
+      margin: 15px;
+      border-radius: 10px;
+      width: 220px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .event-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.6); }
+    .event-title { font-weight: bold; font-size: 20px; margin-bottom: 10px; }
+    .price { margin: 5px 0; font-size: 16px; }
+    .book-btn {
+      margin-top: 10px;
+      display: inline-block;
+      padding: 8px 15px;
+      background: #ff4d4d;
+      color: white;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .book-btn:hover { background: #e04343; }
+  </style>
+</head>
+<body>
+  <h1>Event Pricing</h1>
+  <div id="eventsContainer"></div>
+
+  <script>
+    const events = {
+      pop: { title: "P-POP CULTURE", prices: { General: 1499, VIP: 3499 } },
+      oneofone: { title: "ONE OF ONE", prices: { General: 1999, VIP: 3999 } },
+      casabar: { title: "CASA BARCADI", prices: { General: 1299, VIP: 2999 } },
+      king: { title: "THE KING OF PLAYBACK SINGING", prices: { General: 1799, VIP: 3799 } },
+      mmm: { title: "MMM-MASK MAN MUSICAL", prices: { General: 1399, VIP: 3199 } },
+      arambikalama: { title: "ARAMBIKALAMA", prices: { General: 1599, VIP: 3599 } }
+    };
+
+    const container = document.getElementById("eventsContainer");
+    for(const key in events){
+      const card = document.createElement("div");
+      card.className = "event-card";
+      card.innerHTML = `
+        <div class="event-title">${events[key].title}</div>
+        <div class="price">General: ₹${events[key].prices.General}</div>
+        <div class="price">VIP: ₹${events[key].prices.VIP}</div>
+        <a class="book-btn" href="booking.html?event=${key}">Book Now</a>
+      `;
+      container.appendChild(card);
+    }
+  </script>
+</body>
+</html>
+
+
+
